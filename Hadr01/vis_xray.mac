@@ -1,0 +1,76 @@
+# X-ray view: everything visible at once, outer volumes transparent so they
+# do not hide the internals.  Run with:  ./Hadr01 vis_xray.mac FTFP_BERT
+/control/verbose 0
+/run/verbose 0
+/testhadr/TargetMat        Ammonia
+/testhadr/TargetTopMat     LiquidHelium
+/testhadr/TargetBotMat     LiquidHelium
+/testhadr/LumiMat          EJ200
+/testhadr/NoseLHeMat       LiquidHelium
+/testhadr/NoseMat          StainlessSteel
+/testhadr/AlCoverMat       G4_Al
+/testhadr/StCoverMat       StainlessSteel
+/testhadr/StDiscMat        StainlessSteel
+/testhadr/NMRMat           CopperCladSteelWithSilver
+/testhadr/HornMat          G4_Cu
+/testhadr/LadderMat        Al6061
+/testhadr/CupMat           KelF
+/run/initialize
+
+/vis/open TSG_OFFSCREEN 1600x1100
+/vis/drawVolume
+/vis/viewer/set/style surface
+/vis/viewer/set/background 1 1 1
+
+# --- bulk shielding and vessels: nearly see-through -------------------------
+/vis/geometry/set/visibility World 0 false
+/vis/geometry/set/colour ConcreteShield 0 0.55 0.48 0.40 0.06
+/vis/geometry/set/colour IronShield     0 0.30 0.45 0.70 0.14
+/vis/geometry/set/colour StCover        0 0.35 0.45 0.60 0.08
+/vis/geometry/set/colour AlCover        0 0.70 0.35 0.35 0.08
+/vis/geometry/set/colour StDisc         0 0.25 0.65 0.45 0.13
+/vis/geometry/set/colour NoseLHe        0 0.60 0.80 0.95 0.07
+/vis/geometry/set/colour Nose           0 0.90 0.80 0.20 0.35
+/vis/geometry/set/colour DiagSupport    0 0.20 0.80 0.40 0.45
+
+# --- target assembly: solid and bright -------------------------------------
+/vis/geometry/set/colour TargetMidCup   0 0.10 0.90 0.90 1
+/vis/geometry/set/colour TargetTopCup   0 0.40 0.70 0.95 1
+/vis/geometry/set/colour TargetBotCup   0 0.40 0.70 0.95 1
+/vis/geometry/set/colour TargetCupM     0 0.95 0.95 0.95 0.30
+/vis/geometry/set/colour CupFlange      0 0.85 0.85 0.85 0.45
+/vis/geometry/set/colour CupLid         0 0.80 0.80 0.90 1
+/vis/geometry/set/colour CupFoil        0 0.80 0.80 0.90 1
+/vis/geometry/set/colour HornLogical    0 1.00 0.85 0.10 1
+/vis/geometry/set/colour SolidLadderSide 0 0.85 0.85 0.88 1
+/vis/geometry/set/colour SolidLadderBase 0 0.85 0.85 0.88 1
+/vis/geometry/set/colour ScrewShank     0 0.55 0.55 0.60 1
+/vis/geometry/set/colour ScrewHead      0 0.55 0.55 0.60 1
+/vis/geometry/set/colour NMRcoil1       0 0.95 0.55 0.10 1
+/vis/geometry/set/colour NMRcoil2       0 0.95 0.55 0.10 1
+/vis/geometry/set/colour NMRcoil3       0 0.95 0.55 0.10 1
+
+# --- telescope: solid -------------------------------------------------------
+/vis/geometry/set/colour Lumi           0 0.10 0.85 0.30 1
+/vis/geometry/set/colour LumiFoam       0 0.95 0.95 0.80 1
+/vis/geometry/set/colour LumiPad        0 0.95 0.60 0.80 1
+/vis/geometry/set/colour LumiPMT        0 0.60 0.75 0.95 1
+/vis/geometry/set/colour LumiPMTWindow  0 0.60 0.75 0.95 1
+/vis/geometry/set/colour LumiDivider    0 0.70 0.40 0.15 1
+/vis/geometry/set/colour LumiShield     0 0.45 0.45 0.50 0.55
+/vis/geometry/set/colour RailBase       0 0.80 0.80 0.85 1
+/vis/geometry/set/colour RailSide       0 0.80 0.80 0.85 1
+
+/vis/viewer/set/targetPoint -125 0 0 cm
+/vis/viewer/set/viewpointThetaPhi 72 18
+/vis/viewer/zoomTo 3.4
+/vis/viewer/set/auxiliaryEdge true
+/vis/viewer/set/lineSegmentsPerCircle 60
+/vis/viewer/refresh
+/vis/tsg/export zb_png geometry_xray.png true
+# --- close-up on the target assembly ---
+/vis/viewer/set/targetPoint 0 0 0 cm
+/vis/viewer/set/viewpointThetaPhi 55 30
+/vis/viewer/zoomTo 13
+/vis/viewer/refresh
+/vis/tsg/export zb_png geometry_xray_target.png true

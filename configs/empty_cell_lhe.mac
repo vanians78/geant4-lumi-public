@@ -1,0 +1,6 @@
+# empty_cell_lhe  (was `lhe`, and `cell_lhe` before that)
+#
+# The cup is on the beam with its KelF wall and flange, its aluminium lid and
+# foil, and it is full of the liquid helium that normally stands between the
+# beads.  The bath is still in the nose.  Only the ammonia is gone.
+/testhadr/TargetMat         LiquidHelium

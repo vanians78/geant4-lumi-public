@@ -1,0 +1,52 @@
+# Look at the microwave horn against the LHe nose.
+#
+# The horn is now a daughter of NoseLHe, so if it extends past the cylinder
+# wall Geant4 clips it -- the drawn shape is the part that actually exists.
+# Compare against earlier images: a truncated horn means it protrudes.
+/control/verbose 0
+/run/verbose 0
+
+/testhadr/TargetMat         Ammonia
+/testhadr/LumiMat           EJ200
+/testhadr/NoseLHeMat        LiquidHelium
+/testhadr/NoseMat           StainlessSteel
+/testhadr/AlCoverMat        G4_Al
+/testhadr/StCoverMat        StainlessSteel
+/testhadr/StDiscMat         StainlessSteel
+/testhadr/NMRMat            CopperCladSteelWithSilver
+/testhadr/HornMat           G4_Cu
+/testhadr/LadderMat         Al6061
+/testhadr/CupMat            KelF
+/run/initialize
+
+/vis/open OGL 900x700-0+0
+/vis/viewer/set/autoRefresh false
+/vis/verbose errors
+/vis/drawVolume
+
+# Hide the outer cryostat and shielding so the nose interior is visible
+/vis/geometry/set/visibility StCover        0 false
+/vis/geometry/set/visibility AlCover        0 false
+/vis/geometry/set/visibility StDisc         0 false
+/vis/geometry/set/visibility ConcreteShield 0 false
+/vis/geometry/set/visibility Lumi           0 false
+/vis/geometry/set/visibility World          0 false
+
+# Horn solid red; helium translucent so you can see what is inside vs outside
+/vis/geometry/set/colour HornLogical  0 1 0 0 1
+/vis/geometry/set/colour NoseLHe      0 0 0.6 1 0.25
+/vis/geometry/set/colour TargetMidCup 0 0 1 0 1
+/vis/geometry/set/forceSolid HornLogical 0 true
+/vis/geometry/set/forceWireframe NoseLHe 0 true
+
+# Looking along +X: this is the plane holding the horn's 8 cm x 16 cm face,
+# so the horn's full outline and the LHe circle are both edge-on and clear.
+/vis/viewer/set/viewpointVector 1 0 0
+/vis/viewer/set/upVector 0 1 0
+/vis/viewer/set/targetPoint 0 8 -4 cm
+/vis/viewer/zoom 6
+/vis/viewer/set/auxiliaryEdge true
+/vis/viewer/set/lineSegmentsPerCircle 100
+/vis/scene/add/axes 0 0 0 5 cm
+/vis/viewer/set/autoRefresh true
+/vis/verbose warnings

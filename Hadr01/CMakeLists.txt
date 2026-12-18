@@ -1,0 +1,81 @@
+#----------------------------------------------------------------------------
+# Setup the project
+cmake_minimum_required(VERSION 2.6 FATAL_ERROR)
+project(Hadr01)
+
+#----------------------------------------------------------------
+# ROOT
+find_program(ROOTCONF "root-config")
+if(ROOTCONF)
+  message("-- Detecting ROOT:    found at ${ROOTCONF}")
+else()
+  message(FATAL_ERROR "-- Detecting ROOT:    not found")
+endif()
+execute_process(COMMAND root-config --cflags OUTPUT_VARIABLE ROOT_CFLAGS  OUTPUT_STRIP_TRAILING_WHITESPACE)
+execute_process(COMMAND root-config --libs   OUTPUT_VARIABLE ROOT_LINK    OUTPUT_STRIP_TRAILING_WHITESPACE)
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${ROOT_CFLAGS}")
+
+
+#----------------------------------------------------------------------------
+# Find Geant4 package, activating all available UI and Vis drivers by default
+# You can set WITH_GEANT4_UIVIS to OFF via the command line or ccmake/cmake-gui
+# to build a batch mode only executable
+#
+option(WITH_GEANT4_UIVIS "Build example with Geant4 UI and Vis drivers" ON)
+if(WITH_GEANT4_UIVIS)
+  find_package(Geant4 REQUIRED ui_all vis_all)
+else()
+  find_package(Geant4 REQUIRED)
+endif()
+
+#----------------------------------------------------------------------------
+# Setup Geant4 include directories and compile definitions
+#
+include(${Geant4_USE_FILE})
+
+#----------------------------------------------------------------------------
+# Locate sources and headers for this project
+#
+include_directories(${PROJECT_SOURCE_DIR}/include 
+                    ${Geant4_INCLUDE_DIR})
+file(GLOB sources ${PROJECT_SOURCE_DIR}/src/*.cc)
+file(GLOB headers ${PROJECT_SOURCE_DIR}/include/*.hh)
+
+#----------------------------------------------------------------------------
+# Add the executable, and link it to the Geant4 libraries
+#
+add_executable(Hadr01 Hadr01.cc ${sources} ${headers})
+target_link_libraries(Hadr01 ${Geant4_LIBRARIES} ${ROOT_LINK})
+
+#----------------------------------------------------------------------------
+# Copy all scripts to the build directory, i.e. the directory in which we
+# build Hadr01. This is so that we can run the executable directly because it
+# relies on these scripts being in the current working directory.
+#
+#set(Hadr01_SCRIPTS
+#    antip.in hadr01.in hadr01.out p_pb.in testion.in vis.mac
+#  )
+# Every .mac and .in that must be present in the build directory at run time.
+# A macro left out of this list is NOT copied, so a fresh cmake cannot run it,
+# and editing the source leaves a hand-copied build copy stale -- which looks
+# exactly like the geometry change not having happened.  Add new macros here.
+set(Hadr01_SCRIPTS
+    init_vis.mac vis.mac macro.in vis_part.mac vis_beam.mac vis_horn.mac
+    vis_ladder.mac macro_slim.in vis_lumi.mac vis_overview.mac
+    vis_xray.mac vis_xray_gui.mac vis_slides.mac vis_technote.mac
+    vis_spin.loop
+  )
+
+#
+foreach(_script ${Hadr01_SCRIPTS})
+  configure_file(
+    ${PROJECT_SOURCE_DIR}/${_script}
+    ${PROJECT_BINARY_DIR}/${_script}
+    COPYONLY
+    )
+endforeach()
+
+#----------------------------------------------------------------------------
+# Install the executable to 'bin' directory under CMAKE_INSTALL_PREFIX
+#
+install(TARGETS Hadr01 DESTINATION bin)

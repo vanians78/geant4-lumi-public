@@ -1,0 +1,15 @@
+  For organized workflow with GitHub:
+
+  # On Mac (local):
+  cd /Users/msstate/Desktop/Postdoc/GEANT4_project/geant4-lumi
+  git status
+  git add Hadr01/src/HistoManager.cc
+  git commit -m "Fix histogram indices and add AutoSave"
+  git push
+
+  # On gpvm:
+  cd ~/geant4-lumi
+  git pull
+  cd Hadr01/build
+  make  # Recompile after pulling changes
+  # Then submit jobs

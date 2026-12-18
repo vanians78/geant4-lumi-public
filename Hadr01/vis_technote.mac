@@ -1,0 +1,146 @@
+# Geometry figures for the technote.  Offscreen, so this runs with no window
+# server:  ./Hadr01 vis_technote.mac FTFP_BERT
+#
+# Writes three PNGs into the build directory.  Move them to sim_plots/ --
+# nothing but simulation input belongs under Hadr01/.
+/control/verbose 0
+/run/verbose 0
+
+# The nh3 configuration, so the figures show the model as it is run.
+/testhadr/TargetMat        Ammonia
+/testhadr/TargetTopMat     LiquidHelium
+/testhadr/TargetBotMat     LiquidHelium
+/testhadr/LumiMat          EJ200
+/testhadr/NoseLHeMat       LiquidHelium
+/testhadr/NoseMat          StainlessSteel
+/testhadr/AlCoverMat       G4_Al
+/testhadr/StCoverMat       StainlessSteel
+/testhadr/StDiscMat        StainlessSteel
+/testhadr/NMRMat           CopperCladSteelWithSilver
+/testhadr/HornMat          G4_Cu
+/testhadr/LadderMat        Al6061
+/testhadr/CupMat           KelF
+/run/initialize
+
+/vis/open TSG_OFFSCREEN 1800x1150
+/vis/drawVolume
+/vis/viewer/set/style surface
+/vis/viewer/set/background 1 1 1
+/vis/viewer/set/auxiliaryEdge true
+/vis/viewer/set/lineSegmentsPerCircle 72
+/vis/geometry/set/visibility World 0 false
+
+# --- context: shielding and vessels, nearly see-through --------------------
+# The z-buffer driver does not blend a half-metre of translucent concrete:
+# it just renders as a grey slab over everything.  Hidden outright.
+/vis/geometry/set/visibility ConcreteShield 0 false
+/vis/geometry/set/visibility IronShield     0 false
+/vis/geometry/set/colour StCover        0 0.35 0.45 0.60 0.10
+/vis/geometry/set/colour AlCover        0 0.70 0.35 0.35 0.10
+/vis/geometry/set/colour StDisc         0 0.25 0.65 0.45 0.15
+/vis/geometry/set/colour NoseLHe        0 0.60 0.80 0.95 0.10
+/vis/geometry/set/colour Nose           0 0.90 0.80 0.20 0.30
+/vis/geometry/set/colour DiagSupport    0 0.20 0.80 0.40 0.40
+
+# --- target insert: the physics, so opaque ---------------------------------
+/vis/geometry/set/colour TargetMidCup   0 0.10 0.85 0.85 1
+/vis/geometry/set/colour TargetTopCup   0 0.40 0.70 0.95 1
+/vis/geometry/set/colour TargetBotCup   0 0.40 0.70 0.95 1
+/vis/geometry/set/colour TargetCupM     0 0.95 0.95 0.95 0.35
+/vis/geometry/set/colour CupFlange      0 0.85 0.85 0.85 0.50
+/vis/geometry/set/colour CupLid         0 0.80 0.80 0.90 1
+/vis/geometry/set/colour CupFoil        0 0.80 0.80 0.90 1
+/vis/geometry/set/colour HornLogical    0 1.00 0.85 0.10 1
+/vis/geometry/set/colour SolidLadderSide 0 0.85 0.85 0.88 1
+/vis/geometry/set/colour SolidLadderBase 0 0.85 0.85 0.88 1
+/vis/geometry/set/colour ScrewShank     0 0.55 0.55 0.60 1
+/vis/geometry/set/colour ScrewHead      0 0.55 0.55 0.60 1
+/vis/geometry/set/colour NMRcoil1       0 0.95 0.55 0.10 1
+/vis/geometry/set/colour NMRcoil2       0 0.95 0.55 0.10 1
+/vis/geometry/set/colour NMRcoil3       0 0.95 0.55 0.10 1
+/vis/geometry/set/colour NMRcoilT1      0 0.95 0.70 0.45 1
+/vis/geometry/set/colour NMRcoilT2      0 0.95 0.70 0.45 1
+/vis/geometry/set/colour NMRcoilT3      0 0.95 0.70 0.45 1
+/vis/geometry/set/colour NMRcoilB1      0 0.95 0.70 0.45 1
+/vis/geometry/set/colour NMRcoilB2      0 0.95 0.70 0.45 1
+/vis/geometry/set/colour NMRcoilB3      0 0.95 0.70 0.45 1
+
+# --- telescope -------------------------------------------------------------
+# Scintillator bright green; everything else in the assembly muted, so the
+# eye reads which end of each can the active volume sits in.
+/vis/geometry/set/colour Lumi           0 0.10 0.80 0.25 1
+/vis/geometry/set/colour LumiFoam       0 0.93 0.93 0.80 1
+/vis/geometry/set/colour LumiPad        0 0.95 0.60 0.80 1
+/vis/geometry/set/colour LumiPMT        0 0.55 0.70 0.92 1
+/vis/geometry/set/colour LumiPMTWindow  0 0.55 0.70 0.92 1
+/vis/geometry/set/colour LumiDivider    0 0.70 0.40 0.15 1
+/vis/geometry/set/colour LumiShield     0 0.45 0.45 0.50 0.45
+/vis/geometry/set/colour RailBase       0 0.78 0.78 0.84 1
+/vis/geometry/set/colour RailSide       0 0.78 0.78 0.84 1
+
+# ===========================================================================
+# 1.  The whole model, seen along the field axis.  Beam vertical, telescope
+#     to the right in its cavity.  Orthogonal, so it reads as a drawing and
+#     distances on the page are proportional to distances in the model.
+# ===========================================================================
+/vis/viewer/set/projection orthogonal
+/vis/viewer/set/viewpointVector 0 1 0
+/vis/viewer/set/upVector 0 0 1
+/vis/viewer/set/targetPoint -120 0 0 cm
+/vis/viewer/zoomTo 1.45
+/vis/viewer/refresh
+/vis/tsg/export zb_png tn_layout.png true
+
+# ===========================================================================
+# 2.  The target insert: cup, lid, foil, screws, ladder, NMR coils and horn,
+#     inside the helium bath and the nose.  Orthogonal again -- under
+#     perspective, zoomTo is ignored and every view comes out identical.
+# ===========================================================================
+# The outer vessels are a metre across and simply wall the insert off at
+# this zoom, so they come out for this view and go back for the next.
+/vis/geometry/set/visibility StCover 0 false
+/vis/geometry/set/visibility AlCover 0 false
+/vis/geometry/set/visibility StDisc  0 false
+/vis/geometry/set/visibility Nose    0 false
+# The bath is a solid white cylinder in the z-buffer and hides its own
+# contents; the rail and the telescope are metres away and only clutter.
+/vis/geometry/set/visibility NoseLHe 0 false
+/vis/geometry/set/visibility RailBase 0 false
+/vis/geometry/set/visibility RailSide 0 false
+/vis/geometry/set/visibility LumiShield 0 false
+/vis/geometry/set/visibility DiagSupport 0 false
+# Coils translucent, so the cups they wrap are not hidden by them.
+/vis/geometry/set/colour NMRcoil1       0 0.95 0.55 0.10 0.45
+/vis/geometry/set/colour NMRcoil2       0 0.95 0.55 0.10 0.45
+/vis/geometry/set/colour NMRcoil3       0 0.95 0.55 0.10 0.45
+/vis/geometry/set/colour NMRcoilT1      0 0.95 0.70 0.45 0.45
+/vis/geometry/set/colour NMRcoilT2      0 0.95 0.70 0.45 0.45
+/vis/geometry/set/colour NMRcoilT3      0 0.95 0.70 0.45 0.45
+/vis/geometry/set/colour NMRcoilB1      0 0.95 0.70 0.45 0.45
+/vis/geometry/set/colour NMRcoilB2      0 0.95 0.70 0.45 0.45
+/vis/geometry/set/colour NMRcoilB3      0 0.95 0.70 0.45 0.45
+/vis/viewer/set/viewpointThetaPhi 58 38
+/vis/viewer/set/upVector 0 1 0
+/vis/viewer/set/targetPoint 0 0 0 cm
+/vis/viewer/zoomTo 7.5
+/vis/viewer/refresh
+/vis/tsg/export zb_png tn_insert.png true
+
+# ===========================================================================
+# 3.  The telescope along its own axis, showing the assembly flip: the
+#     scintillator faces the target in B1 and B2 and the back of the cavity
+#     in B3 and B4.
+# ===========================================================================
+/vis/geometry/set/visibility StCover 0 true
+/vis/geometry/set/visibility AlCover 0 true
+/vis/geometry/set/visibility Nose    0 true
+/vis/geometry/set/visibility NoseLHe 0 true
+/vis/geometry/set/visibility RailBase 0 true
+/vis/geometry/set/visibility RailSide 0 true
+/vis/geometry/set/visibility LumiShield 0 true
+/vis/viewer/set/viewpointVector 0 1 0
+/vis/viewer/set/upVector 0 0 1
+/vis/viewer/set/targetPoint -197 0 0 cm
+/vis/viewer/zoomTo 4.5
+/vis/viewer/refresh
+/vis/tsg/export zb_png tn_flip.png true

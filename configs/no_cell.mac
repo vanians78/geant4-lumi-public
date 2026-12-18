@@ -1,0 +1,30 @@
+# no_cell -- the target insert is not in the beam: nothing but liquid helium
+# inside the cryostat nose.
+#
+# Every volume mounted inside the nose is named here, not just the cell.  An
+# earlier version set only the cell and its bath, which left the aluminium
+# lid, the aluminium foil, nine NMR coils, the ladder, the steel screws and
+# the copper horn standing in a nose that was otherwise pure helium -- the lid
+# alone carried 6.6% of B3.
+#
+# The cryostat itself stays: Nose (stainless) and AlCover are the vessel, not
+# the insert, and they do not move when the insert is withdrawn.
+
+# the cell and what it holds
+/testhadr/TargetMat         LiquidHelium
+/testhadr/CupMat            LiquidHelium
+/testhadr/TargetTopMat      LiquidHelium
+/testhadr/TargetBotMat      LiquidHelium
+
+# the cell's own hardware
+/testhadr/CupLidMat         LiquidHelium
+/testhadr/CupFoilMat        LiquidHelium
+/testhadr/ScrewMat          LiquidHelium
+
+# what the cell is mounted on and surrounded by
+/testhadr/LadderMat         LiquidHelium
+/testhadr/NMRMat            LiquidHelium
+/testhadr/HornMat           LiquidHelium
+
+# the bath that fills what is left
+/testhadr/NoseLHeMat        LiquidHelium

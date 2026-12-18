@@ -1,0 +1,5 @@
+# One frame of the spin, driven by /control/loop from vis_slides.mac.
+# {phi} is the azimuth in degrees; the camera circles the apparatus.
+/control/alias cosphi {phi}
+/vis/viewer/set/viewpointThetaPhi 65 {phi} deg
+/vis/ogl/export spin_{phi}.png

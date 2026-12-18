@@ -1,0 +1,18 @@
+# empty_cell  --  the cell on the beam with nothing in it.
+#
+# CORRECTED 2026-11-08.  This config previously also set CupMat to vacuum, so
+# it removed the KelF cup wall along with the helium and was not a physical
+# condition at all -- it was a bare hole where the cell should be.  The runs in
+# sim_root/2026-11-06/lumi_empty_cell_p* were made with that older version and
+# carry wall = G4_Galactic; check src_materials before using them.
+#
+# What stays: the KelF cup wall and flange, the aluminium lid and foil, the
+# ladder, the screws, the NMR coils, the steel nose tube, the magnet and the
+# hall.  Everything structural is in the beam.
+#
+# What goes: all the helium, and whatever was in the cup.  The cup interior,
+# both spare cups and the nose bath become vacuum.
+/testhadr/TargetMat         G4_Galactic
+/testhadr/TargetTopMat      G4_Galactic
+/testhadr/TargetBotMat      G4_Galactic
+/testhadr/NoseLHeMat        G4_Galactic

@@ -1,0 +1,74 @@
+/control/verbose 2
+/run/verbose 2
+
+
+
+/testhadr/Physics          FTFP_BERT
+/testhadr/TargetMat        	Ammonia 
+/testhadr/LumiMat        	EJ200
+/testhadr/NoseLHeMat         LiquidHelium
+/testhadr/NoseMat       	 StainlessSteel
+/testhadr/AlCoverMat       	 G4_Al
+/testhadr/StCoverMat       	 StainlessSteel
+/testhadr/StDiscMat       	 StainlessSteel
+/testhadr/NMRMat             CopperCladSteelWithSilver
+/testhadr/HornMat            G4_Cu
+/testhadr/LadderMat       	 Al6061
+/testhadr/CupMat             KelF
+
+/beam/sigmaX 3.5 mm
+/beam/sigmaY 2.5 mm
+/beam/divergence 0.1 mrad
+/beam/POT 1
+/gun/particle proton
+/gun/energy 120. GeV
+
+
+/run/initialize
+
+# Optional: set particle position and direction if not default
+#/gun/position 0 0 -30 cm
+#/gun/direction 0 0 1
+
+# Use this open statement to create an OpenGL view:
+/vis/open OGL 600x600-0+0
+/vis/viewer/set/autoRefresh false
+/vis/verbose errors
+/vis/drawVolume
+/vis/viewer/set/viewpointVector 1.0 1.0 1.0
+#/vis/viewer/set/lightsVector 0 0 +1  
+/vis/viewer/zoom 1.5
+/vis/viewer/set/style surface
+#/vis/viewer/set/style wireframe 
+/vis/viewer/set/auxiliaryEdge true 
+/vis/viewer/set/lineSegmentsPerCircle 100   
+
+#
+# Draw smooth trajectories at end of event, showing trajectory points
+# as markers 2 pixels wide:
+/vis/scene/add/trajectories smooth
+
+/vis/modeling/trajectories/create/drawByParticleID
+/vis/modeling/trajectories/drawByParticleID-0/set proton blue 
+/vis/modeling/trajectories/drawByParticleID-0/set e- yellow
+/vis/modeling/trajectories/drawByParticleID-0/set e+ red
+/vis/modeling/trajectories/drawByParticleID-0/set gamma magenta
+/vis/modeling/trajectories/drawByParticleID-0/set pi0 green
+/vis/modeling/trajectories/drawByParticleID-0/set pi+ white
+/vis/modeling/trajectories/drawByParticleID-0/set pi- cyan
+
+##/vis/modeling/trajectories/create/drawByCharge
+##/vis/modeling/trajectories/drawByCharge-0/default/setDrawStepPts false 
+##/vis/modeling/trajectories/drawByCharge-0/default/setStepPtsSize 4
+
+
+/vis/scene/endOfEventAction accumulate
+/vis/scene/endOfRunAction accumulate
+/tracking/storeTrajectory 1
+
+/vis/viewer/set/autoRefresh true
+/vis/verbose warnings
+
+
+# Now run your events
+/run/beamOn 50

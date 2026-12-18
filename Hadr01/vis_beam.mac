@@ -1,0 +1,66 @@
+# Visualise individual beam interactions.
+#
+# Unlike vis_part.mac this turns the RF bucket structure OFF, so one event is
+# one proton rather than ~9830.  With RF on, a single beamOn is an unreadable
+# picture and stores trajectories for 10^4 tracks.
+/control/verbose 0
+/run/verbose 0
+
+/testhadr/Physics           FTFP_BERT
+/testhadr/TargetMat         Ammonia
+/testhadr/LumiMat           EJ200
+/testhadr/NoseLHeMat        LiquidHelium
+/testhadr/NoseMat           StainlessSteel
+/testhadr/AlCoverMat        G4_Al
+/testhadr/StCoverMat        StainlessSteel
+/testhadr/StDiscMat         StainlessSteel
+/testhadr/NMRMat            CopperCladSteelWithSilver
+/testhadr/HornMat           G4_Cu
+/testhadr/LadderMat         Al6061
+/testhadr/CupMat            KelF
+
+# One proton per event
+/beam/useRFStructure false
+/beam/POT 1
+/beam/sigmaX 3.5 mm
+/beam/sigmaY 2.5 mm
+/beam/divergence 0.1 mrad
+/gun/particle proton
+/gun/energy 120. GeV
+
+/run/initialize
+
+/vis/open OGL 900x700-0+0
+/vis/viewer/set/autoRefresh false
+/vis/verbose errors
+/vis/drawVolume
+# Looking down -Y: the x-z plane holds both the beam (along z) and the
+# luminosity monitors (along -x), so interaction and detection are both in view.
+/vis/viewer/set/viewpointVector 0.2 1.0 0.1
+/vis/viewer/set/upVector 0 0 1
+/vis/viewer/set/style wireframe
+/vis/viewer/set/auxiliaryEdge true
+/vis/viewer/set/lineSegmentsPerCircle 60
+/vis/scene/add/axes 0 0 0 20 cm
+/vis/scene/add/trajectories smooth
+/vis/scene/add/hits
+
+/vis/modeling/trajectories/create/drawByParticleID
+/vis/modeling/trajectories/drawByParticleID-0/set proton  blue
+/vis/modeling/trajectories/drawByParticleID-0/set neutron green
+/vis/modeling/trajectories/drawByParticleID-0/set e-      yellow
+/vis/modeling/trajectories/drawByParticleID-0/set e+      red
+/vis/modeling/trajectories/drawByParticleID-0/set gamma   magenta
+/vis/modeling/trajectories/drawByParticleID-0/set pi+     white
+/vis/modeling/trajectories/drawByParticleID-0/set pi-     cyan
+
+/vis/scene/endOfEventAction accumulate
+/vis/scene/endOfRunAction accumulate
+/tracking/storeTrajectory 1
+/vis/viewer/set/autoRefresh true
+/vis/verbose warnings
+
+# 8 cm of ammonia at 0.398 g/cm3 is ~3.2 g/cm2, so a single proton has only a
+# few percent chance of a hadronic interaction.  20 events gives a decent
+# chance of catching one; raise it if the picture looks too empty.
+/run/beamOn 20

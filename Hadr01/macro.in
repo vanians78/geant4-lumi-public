@@ -1,0 +1,55 @@
+#================================================
+#     Macro file for hadr01
+#     06.06.2006 V. Ansari
+#================================================
+/control/verbose 1
+/run/verbose 1
+/tracking/verbose 0
+
+/testhadr/TargetMat        	Ammonia   #G4_Galactic
+# Cups 1 and 3 hold no sample; the assembly is submerged, so the bath
+# fills them.  They were solid aluminium, 92 g each, by default.
+/testhadr/TargetTopMat      LiquidHelium
+/testhadr/TargetBotMat      LiquidHelium
+/testhadr/LumiMat        	EJ200
+/testhadr/NoseLHeMat        LiquidHelium
+/testhadr/NoseMat       	StainlessSteel
+/testhadr/AlCoverMat       	G4_Al
+/testhadr/StCoverMat       	StainlessSteel
+/testhadr/StDiscMat       	StainlessSteel
+/testhadr/NMRMat            CopperCladSteelWithSilver
+/testhadr/HornMat           G4_Cu
+/testhadr/LadderMat       	Al6061  
+/testhadr/CupMat            KelF
+
+/beam/sigmaX 3.5 mm
+/beam/sigmaY 2.5 mm
+/beam/divergence 0.1 mrad
+/beam/POT 1
+
+#/testhadr/TargetRadius     2 cm
+#/testhadr/LumiRadius     10.16 cm  # 2.7cm
+#/testhadr/TargetLength     8 cm
+#/testhadr/LumiLength     91.44 cm
+#/testhadr/NumberDivZ       80
+#/testhadr/PrintModulo      10
+# Diagnostic macro: write tree.root as well as lumi.root.  About 6 MB per RF
+# bucket, so this is for low statistics only -- production runs leave it off.
+/testhadr/DetailedOutput   true
+
+/testhadr/CutsAll          1 mm
+#/testhadr/Physics          QGSP_BERT
+#/testhadr/Physics          QBBC
+/testhadr/Physics          FTFP_BERT
+/testhadr/ListPhysics
+
+/testhadr/histo/fileName output
+
+/run/initialize
+/gun/particle proton
+/gun/energy 120. GeV
+/run/beamOn 1000
+
+
+#/vis/ASCIITree/verbose 13
+#/vis/drawTree

@@ -1,0 +1,6 @@
+#
+# Initialize kernel
+#/run/initialize
+#
+# Visualization setting
+/control/execute vis.mac

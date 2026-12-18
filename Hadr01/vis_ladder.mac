@@ -1,0 +1,104 @@
+# Target ladder and cup windows, per drawing E1039 rev 2.
+#
+# The three ammonia cups hang from a 23 x 208.1 x 2.32 mm Al 6061 plate that
+# sits downstream of them, so the beam leaves through it (it enters the free
+# end).  The plate carries three 18.88 x 28.00 mm oval openings, one per cup,
+# and each cup is closed by a 0.016 mm Al foil upstream and a 0.500 mm
+# Al 6061 lid downstream.  What the beam crosses on the way out is therefore
+# the lid alone, not the plate.  Four 316 SS screws per cup sit at the corners
+# of each opening, driven from the back through a rectangular KelF flange
+# that the oval cup body flares into, and the bottom cup rests in a cradle of
+# formed Al 6061 sheet hung from the foot of the plate.
+#
+# Before the openings were cut, the plate was a solid stainless box across the
+# full aperture and ancestor tracing put ~30% of the luminosity monitor hits
+# in it.  With the drawing built, that contribution is gone and the monitor is
+# 96% target-dominated, so this macro is the visual check that the openings
+# really do line up with the cups.
+/control/verbose 0
+/run/verbose 0
+
+/testhadr/TargetMat         Ammonia
+/testhadr/LumiMat           EJ200
+/testhadr/NoseLHeMat        LiquidHelium
+/testhadr/NoseMat           StainlessSteel
+/testhadr/AlCoverMat        G4_Al
+/testhadr/StCoverMat        StainlessSteel
+/testhadr/StDiscMat         StainlessSteel
+/testhadr/NMRMat            CopperCladSteelWithSilver
+/testhadr/HornMat           G4_Cu
+/testhadr/CupMat            KelF
+/run/initialize
+
+/vis/open OGL 1100x850-0+0
+/vis/viewer/set/autoRefresh false
+/vis/verbose errors
+/vis/drawVolume
+
+# Everything except the ladder, the cups and their windows.
+/vis/geometry/set/visibility World          0 false
+/vis/geometry/set/visibility NoseLHe        0 false
+/vis/geometry/set/visibility Nose           0 false
+/vis/geometry/set/visibility StDisc         0 false
+/vis/geometry/set/visibility AlCover        0 false
+/vis/geometry/set/visibility StCover        0 false
+/vis/geometry/set/visibility ConcreteShield 0 false
+/vis/geometry/set/visibility Lumi           0 false
+/vis/geometry/set/visibility HornLogical    0 false
+/vis/geometry/set/visibility NMRcoil1       0 false
+/vis/geometry/set/visibility NMRcoil2       0 false
+/vis/geometry/set/visibility NMRcoil3       0 false
+/vis/geometry/set/visibility NMRcoilT1      0 false
+/vis/geometry/set/visibility NMRcoilT2      0 false
+/vis/geometry/set/visibility NMRcoilT3      0 false
+/vis/geometry/set/visibility NMRcoilB1      0 false
+/vis/geometry/set/visibility NMRcoilB2      0 false
+/vis/geometry/set/visibility NMRcoilB3      0 false
+
+# Ammonia green, KelF cup wall translucent white, ladder red, windows blue.
+# The foil is 30x thinner than the lid, so it is drawn in a lighter shade
+# rather than expecting the two to be told apart by size.
+/vis/geometry/set/colour TargetMidCup    0 0    1    0    1
+/vis/geometry/set/colour TargetTopCup    0 0    0.75 0    1
+/vis/geometry/set/colour TargetBotCup    0 0    0.75 0    1
+/vis/geometry/set/forceSolid TargetMidCup 0 true
+/vis/geometry/set/forceSolid TargetTopCup 0 true
+/vis/geometry/set/forceSolid TargetBotCup 0 true
+
+/vis/geometry/set/colour TargetCupM      0 1    1    1    0.25
+/vis/geometry/set/colour CupFlange       0 1    1    1    0.55
+/vis/geometry/set/forceSolid CupFlange 0 true
+
+/vis/geometry/set/colour SolidLadderSide 0 0.85 0.15 0.15 1
+/vis/geometry/set/forceSolid SolidLadderSide 0 true
+/vis/geometry/set/colour SolidLadderBase 0 1    0.55 0    1
+/vis/geometry/set/forceSolid SolidLadderBase 0 true
+
+/vis/geometry/set/colour CupLid          0 0.1  0.35 1    1
+/vis/geometry/set/forceSolid CupLid 0 true
+/vis/geometry/set/colour CupFoil         0 0.55 0.8  1    1
+/vis/geometry/set/forceSolid CupFoil 0 true
+
+# 316 SS screws, dark so they read against the Al 6061 they sit in.
+/vis/geometry/set/colour ScrewHead       0 0.15 0.15 0.2  1
+/vis/geometry/set/forceSolid ScrewHead 0 true
+/vis/geometry/set/colour ScrewShank      0 0.4  0.4  0.45 1
+/vis/geometry/set/forceSolid ScrewShank 0 true
+
+/vis/viewer/set/style surface
+/vis/viewer/set/auxiliaryEdge true
+/vis/viewer/set/hiddenEdge false
+/vis/viewer/set/lineSegmentsPerCircle 100
+/vis/viewer/set/background 1 1 1
+/vis/viewer/set/lightsMove with-camera
+/vis/scene/add/axes 0 0 0 3 cm
+
+# Beam's-eye view: the beam runs along -z, so the camera sits at +z.  The
+# three green ellipses should show through the three openings in the red
+# plate with only a thin red lip overlapping them.
+/vis/viewer/set/targetPoint 0 0 0 cm
+/vis/viewer/set/upVector 0 1 0
+/vis/viewer/set/viewpointVector 0 0 1
+/vis/viewer/zoomTo 1.3
+/vis/viewer/set/autoRefresh true
+/vis/verbose warnings

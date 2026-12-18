@@ -1,0 +1,97 @@
+# Luminosity telescope, per Eljen drawing 4467-2725 (M540-20x5/200-ACU) and
+# the ACU design note of 1 December 2022.
+#
+# Four assemblies on a rail in a 4 x 4 x 36 inch cavity in the shielding,
+# viewing the target at 90 degrees.  Each is 200.4 mm long inside a mumetal
+# light shield, and holds, from its scintillator end:
+#
+#     styrofoam 12.7 | EJ-200 12.7 | EJ-560 pad 6 | ETEL 9215SB 96 | divider
+#
+# B1 and B2 are mounted the opposite way round from B3 and B4 -- the 2019
+# install log records PMT 1 being turned so its photocathode faces the target,
+# to keep the bases out of the worst of the flux and to lengthen the lever arm
+# of the four-fold coincidence.  So the scintillators are not evenly spaced:
+# the gaps run 229, 391, 229 mm rather than four equal steps, and B3 and B4
+# have the whole PMT and its electronics in front of them while B1 and B2 do
+# not.  That asymmetry is the thing this macro is for looking at.
+#
+# The green discs are the scintillators and the only sensitive volume; the
+# beam line and the target are off to the right, at larger x.
+/control/verbose 0
+/run/verbose 0
+
+/testhadr/TargetMat         Ammonia
+/testhadr/LumiMat           EJ200
+/testhadr/NoseLHeMat        LiquidHelium
+/testhadr/NoseMat           StainlessSteel
+/testhadr/AlCoverMat        G4_Al
+/testhadr/StCoverMat        StainlessSteel
+/testhadr/StDiscMat         StainlessSteel
+/testhadr/NMRMat            CopperCladSteelWithSilver
+/testhadr/HornMat           G4_Cu
+/testhadr/LadderMat         Al6061
+/testhadr/CupMat            KelF
+/run/initialize
+
+/vis/open OGL 1300x800-0+0
+/vis/viewer/set/autoRefresh false
+/vis/verbose errors
+/vis/drawVolume
+
+# Everything but the telescope.
+/vis/geometry/set/visibility World          0 false
+/vis/geometry/set/visibility ConcreteShield 0 false
+/vis/geometry/set/visibility Nose           0 false
+/vis/geometry/set/visibility NoseLHe        0 false
+/vis/geometry/set/visibility StDisc         0 false
+/vis/geometry/set/visibility AlCover        0 false
+/vis/geometry/set/visibility StCover        0 false
+
+# The shield is translucent so the stack inside it can be seen; everything
+# inside is solid.
+/vis/geometry/set/colour LumiShield    0 0.75 0.75 0.80 0.25
+
+/vis/geometry/set/colour Lumi          0 0.10 0.85 0.30 1
+/vis/geometry/set/forceSolid Lumi 0 true
+
+/vis/geometry/set/colour LumiFoam      0 1.00 1.00 1.00 1
+/vis/geometry/set/forceSolid LumiFoam 0 true
+
+/vis/geometry/set/colour LumiPad       0 0.40 1.00 0.90 1
+/vis/geometry/set/forceSolid LumiPad 0 true
+
+/vis/geometry/set/colour LumiPMTWindow 0 0.45 0.70 1.00 1
+/vis/geometry/set/forceSolid LumiPMTWindow 0 true
+
+/vis/geometry/set/colour LumiPMT       0 0.55 0.58 0.68 0.85
+/vis/geometry/set/forceSolid LumiPMT 0 true
+
+/vis/geometry/set/colour LumiDivider   0 0.80 0.20 0.20 1
+/vis/geometry/set/forceSolid LumiDivider 0 true
+
+/vis/viewer/set/style surface
+/vis/viewer/set/auxiliaryEdge true
+/vis/viewer/set/lineSegmentsPerCircle 60
+/vis/viewer/set/background 1 1 1
+/vis/viewer/set/lightsMove with-camera
+
+# Side on, looking across the rail.  The target is to the right.
+/vis/viewer/set/upVector 0 0 1
+/vis/viewer/set/viewpointVector 0 1 0.30
+/vis/viewer/set/targetPoint -205 0 0 cm
+/vis/viewer/zoomTo 3.0
+/vis/scene/add/axes -243 0 0 10 cm
+/vis/scene/add/scale 10 cm x 0 0 0 manual -205 -6 0 cm
+/vis/viewer/set/autoRefresh true
+/vis/verbose warnings
+
+# Other views worth having, once the window is open:
+#
+#   one assembly, the B1 end:
+#     /vis/viewer/set/targetPoint -174.6 0 0 cm
+#     /vis/viewer/zoomTo 14
+#
+#   down the beam's line of sight onto the scintillator faces:
+#     /vis/viewer/set/viewpointVector 1 0 0
+#     /vis/viewer/set/upVector 0 0 1
+#     /vis/viewer/zoomTo 8

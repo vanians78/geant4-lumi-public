@@ -1,0 +1,178 @@
+# Whole-apparatus overview, for presentation.
+#
+# The polarised target in its cryostat at the origin, and the luminosity
+# telescope 1.7 to 2.5 m away at 90 degrees, in its cavity in the shielding.
+# Outer vessels are left translucent so the target assembly and the four
+# counter assemblies read through them; everything that carries physics is
+# opaque.
+/control/verbose 0
+/run/verbose 0
+
+/testhadr/TargetMat         Ammonia
+/testhadr/LumiMat           EJ200
+/testhadr/NoseLHeMat        LiquidHelium
+/testhadr/NoseMat           StainlessSteel
+/testhadr/AlCoverMat        G4_Al
+/testhadr/StCoverMat        StainlessSteel
+/testhadr/StDiscMat         StainlessSteel
+/testhadr/NMRMat            CopperCladSteelWithSilver
+/testhadr/HornMat           G4_Cu
+/testhadr/LadderMat         Al6061
+/testhadr/CupMat            KelF
+/run/initialize
+
+# OGLSQt by name, not OGL.  "OGL" resolves to OpenGLStoredQt whose fallback
+# is OpenGLStoredX, and on macOS XQuartz cannot supply a GLX visual -- so an
+# auto-selected viewer fails with "unable to get required visuals" and every
+# later command quietly does nothing.  Qt uses native Cocoa GL and works, but
+# only from a real Terminal session: over ssh, or from a process with no
+# window-server connection, it falls back to X11 and fails the same way.
+/vis/open OGLSQt 1600x900-0+0
+/vis/viewer/set/autoRefresh false
+/vis/verbose warnings
+/vis/drawVolume
+/vis/geometry/set/visibility World 0 false
+
+# --- cryostat and shielding: context, so kept faint -----------------------
+# The shielding block is 0.5 m of concrete and simply fills the frame, so it
+# is hidden here.  /vis/geometry/set/visibility ConcreteShield 0 true to see it.
+/vis/geometry/set/visibility ConcreteShield 0 true 
+# The cryostat vessels are drawn as outlines rather than surfaces.  Filled,
+# they are a featureless grey disc a metre across that swallows the target.
+/vis/geometry/set/colour StCover        0 0.45 0.50 0.58 0.75
+/vis/geometry/set/forceWireframe StCover 0 true
+/vis/geometry/set/colour AlCover        0 0.60 0.63 0.68 0.70
+/vis/geometry/set/forceWireframe AlCover 0 true
+/vis/geometry/set/visibility StDisc 0 false
+/vis/geometry/set/colour Nose           0 0.42 0.50 0.58 0.55
+/vis/geometry/set/colour NoseLHe        0 0.55 0.82 0.93 0.30
+
+# --- target assembly: the physics, so opaque ------------------------------
+/vis/geometry/set/colour TargetMidCup    0 0.13 0.75 0.28 1
+/vis/geometry/set/colour TargetTopCup    0 0.13 0.60 0.24 1
+/vis/geometry/set/colour TargetBotCup    0 0.13 0.60 0.24 1
+/vis/geometry/set/forceSolid TargetMidCup 0 true
+/vis/geometry/set/forceSolid TargetTopCup 0 true
+/vis/geometry/set/forceSolid TargetBotCup 0 true
+/vis/geometry/set/colour TargetCupM      0 0.95 0.95 0.97 0.30
+/vis/geometry/set/colour CupFlange       0 0.90 0.90 0.94 0.55
+/vis/geometry/set/forceSolid CupFlange 0 true
+/vis/geometry/set/colour CupLid          0 0.15 0.40 0.95 1
+/vis/geometry/set/forceSolid CupLid 0 true
+/vis/geometry/set/colour CupFoil         0 0.55 0.78 1.00 1
+/vis/geometry/set/forceSolid CupFoil 0 true
+/vis/geometry/set/colour SolidLadderSide 0 0.85 0.18 0.18 1
+/vis/geometry/set/forceSolid SolidLadderSide 0 true
+/vis/geometry/set/colour SolidLadderBase 0 0.95 0.55 0.10 1
+/vis/geometry/set/forceSolid SolidLadderBase 0 true
+/vis/geometry/set/colour ScrewHead       0 0.16 0.16 0.20 1
+/vis/geometry/set/forceSolid ScrewHead 0 true
+/vis/geometry/set/colour ScrewShank      0 0.40 0.40 0.45 1
+/vis/geometry/set/colour HornLogical     0 0.85 0.50 0.20 1
+/vis/geometry/set/forceSolid HornLogical 0 true
+/vis/geometry/set/colour NMRcoil1  0 0.80 0.45 0.15 1
+/vis/geometry/set/colour NMRcoil2  0 0.80 0.45 0.15 1
+/vis/geometry/set/colour NMRcoil3  0 0.80 0.45 0.15 1
+/vis/geometry/set/colour NMRcoilT1 0 0.80 0.45 0.15 1
+/vis/geometry/set/colour NMRcoilT2 0 0.80 0.45 0.15 1
+/vis/geometry/set/colour NMRcoilT3 0 0.80 0.45 0.15 1
+/vis/geometry/set/colour NMRcoilB1 0 0.80 0.45 0.15 1
+/vis/geometry/set/colour NMRcoilB2 0 0.80 0.45 0.15 1
+/vis/geometry/set/colour NMRcoilB3 0 0.80 0.45 0.15 1
+
+# --- luminosity telescope -------------------------------------------------
+/vis/geometry/set/colour Lumi          0 0.15 0.85 0.35 1
+/vis/geometry/set/forceSolid Lumi 0 true
+/vis/geometry/set/colour LumiFoam      0 0.97 0.97 0.97 1
+/vis/geometry/set/forceSolid LumiFoam 0 true
+/vis/geometry/set/colour LumiPad       0 0.40 0.95 0.90 1
+/vis/geometry/set/forceSolid LumiPad 0 true
+/vis/geometry/set/colour LumiPMTWindow 0 0.45 0.70 1.00 1
+/vis/geometry/set/forceSolid LumiPMTWindow 0 true
+/vis/geometry/set/colour LumiPMT       0 0.58 0.60 0.68 0.75
+/vis/geometry/set/forceSolid LumiPMT 0 true
+/vis/geometry/set/colour LumiDivider   0 0.70 0.15 0.15 1
+/vis/geometry/set/forceSolid LumiDivider 0 true
+/vis/geometry/set/colour LumiShield    0 0.78 0.78 0.82 0.22
+
+/vis/viewer/set/style surface
+/vis/viewer/set/auxiliaryEdge true
+/vis/viewer/set/lineSegmentsPerCircle 48
+/vis/viewer/set/background 1 1 1
+/vis/viewer/set/lightsMove with-camera
+/vis/viewer/set/projection perspective 35 deg
+
+# Beam: 120 GeV protons travel along -z and cross the target at the origin.
+# /vis/scene/add/arrow builds a SOLID arrow out of polygons and sizes its
+# shaft from the arrow's LENGTH -- /vis/set/lineWidth does nothing to it.  The
+# old arrow ran 105 cm and came out with a shaft several cm across, wider than
+# the 20 x 27 mm target cell it points at.  Short arrow, and enough segments
+# that it reads as round rather than hexagonal.
+/vis/set/arrow3DLineSegmentsPerCircle 24
+/vis/set/colour 0.9 0.1 0.1
+/vis/scene/add/arrow 0 0 24 0 0 -10 cm
+/vis/set/colour
+/vis/set/lineWidth 1
+
+
+# ==========================================================================
+# Slide images.  Run on a machine with a display:
+#
+#     cd Hadr01/build && ./Hadr01 vis_slides.mac
+#
+# No text or scale bar: the OpenGL font renders as scribbles on this driver,
+# so label the pictures in Keynote where they stay legible and editable.
+#
+# centreAndZoomInOn frames a named volume automatically, which beats guessing
+# a zoom factor -- the follow-up /vis/viewer/zoom widens or tightens from
+# there.  Volume names are the ones in DetectorConstruction: TargetMidCup,
+# Lumi, NoseLHe, SolidLadderBase.
+# ==========================================================================
+
+# --- 1. TOP (plan): beam runs down the frame, telescope off to the left ---
+/vis/viewer/set/projection orthogonal
+/vis/viewer/set/viewpointVector 0 1 0
+/vis/viewer/set/upVector 0 0 1
+/vis/viewer/set/targetPoint -126 0 0 cm
+/vis/viewer/zoomTo 1.72
+/vis/ogl/export view_top.png
+
+# --- 2. BEAM'S EYE: looking downstream from the beam window ---------------
+# The camera sits upstream on the beam axis, so the target cell is face-on
+# and the telescope is off to one side at 90 degrees.
+/vis/viewer/set/viewpointVector 0 0 1
+/vis/viewer/set/upVector 0 1 0
+/vis/viewer/set/targetPoint -70 0 0 cm
+/vis/viewer/zoomTo 1.5
+/vis/ogl/export view_beamseye.png
+
+# --- 2b. same, tight on the target so the cup and coils are readable ------
+/vis/viewer/set/targetPoint 0 0 0 cm
+/vis/viewer/zoomTo 11
+/vis/ogl/export view_beamseye_target.png
+
+# --- 3. TARGET LADDER: along the beam-perpendicular, cups stacked in y ----
+# The three cups sit at y = +4.32, 0 and -4.32 cm, so looking along x shows
+# them stacked with the cell running left to right.
+/vis/viewer/set/viewpointVector 1 0 0
+/vis/viewer/set/upVector 0 1 0
+/vis/viewer/set/targetPoint 0 0 0 cm
+/vis/viewer/zoomTo 9
+/vis/ogl/export view_ladder.png
+
+# --- 3b. the ladder in perspective, which reads better on a slide ---------
+/vis/viewer/set/projection perspective 35 deg
+/vis/viewer/set/viewpointVector 0.75 0.45 0.49
+/vis/viewer/set/upVector 0 1 0
+/vis/viewer/zoomTo 8
+/vis/ogl/export view_ladder_3d.png
+
+# --- 4. the telescope on its own ------------------------------------------
+/vis/viewer/set/projection orthogonal
+/vis/viewer/set/viewpointVector 0 1 0
+/vis/viewer/set/upVector 0 0 1
+/vis/viewer/set/targetPoint -209 0 0 cm
+/vis/viewer/zoomTo 4.5
+/vis/ogl/export view_telescope.png
+
+/control/shell ls -la view_*.png || echo "NO IMAGES: scroll up for the viewer error"
