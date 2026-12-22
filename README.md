@@ -105,5 +105,5 @@ rather than left to be mistaken for live; `git log` has them.
 ## Documentation
 
 - [WORKFLOW.md](WORKFLOW.md) - running locally, on the grid, merging, analysing
-- [CLAUDE.md](CLAUDE.md) - repository layout and the analysis macros
+- [README2.md](README2.md) - repository layout and the analysis macros
 - [configs/README.md](configs/README.md) - the target subtraction ladder
